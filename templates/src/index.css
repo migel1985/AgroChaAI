@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* AgroSync Color Palette */
+    --background: 120 20% 98%;
+    --foreground: 210 60% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 60% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 60% 15%;
+
+    /* Green Primary - from leaves */
+    --primary: 130 50% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light green secondary */
+    --secondary: 110 45% 92%;
+    --secondary-foreground: 130 50% 25%;
+
+    --muted: 120 15% 94%;
+    --muted-foreground: 210 20% 45%;
+
+    /* Yellow/Gold accent - from signal waves */
+    --accent: 45 95% 55%;
+    --accent-foreground: 210 60% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 120 15% 88%;
+    --input: 120 15% 88%;
+    --ring: 130 50% 35%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar - Navy blue from text */
+    --sidebar-background: 210 55% 18%;
+    --sidebar-foreground: 120 20% 95%;
+    --sidebar-primary: 45 95% 55%;
+    --sidebar-primary-foreground: 210 60% 15%;
+    --sidebar-accent: 210 45% 25%;
+    --sidebar-accent-foreground: 120 20% 95%;
+    --sidebar-border: 210 40% 25%;
+    --sidebar-ring: 45 95% 55%;
+
+    /* Custom chat colors */
+    --chat-user: 130 45% 40%;
+    --chat-assistant: 210 55% 18%;
+    --chat-bubble-user: 130 40% 95%;
+    --chat-bubble-assistant: 0 0% 100%;
+
+    /* Gradient tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(130 50% 35%), hsl(110 60% 45%));
+    --gradient-accent: linear-gradient(135deg, hsl(45 95% 55%), hsl(40 100% 50%));
+    --gradient-sidebar: linear-gradient(180deg, hsl(210 55% 18%), hsl(210 60% 12%));
+  }
+
+  .dark {
+    --background: 210 55% 10%;
+    --foreground: 120 20% 95%;
+
+    --card: 210 50% 14%;
+    --card-foreground: 120 20% 95%;
+
+    --popover: 210 50% 14%;
+    --popover-foreground: 120 20% 95%;
+
+    --primary: 130 50% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 20%;
+    --secondary-foreground: 120 20% 95%;
+
+    --muted: 210 40% 18%;
+    --muted-foreground: 120 15% 65%;
+
+    --accent: 45 95% 55%;
+    --accent-foreground: 210 60% 10%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 40% 22%;
+    --input: 210 40% 22%;
+    --ring: 130 50% 45%;
+
+    --sidebar-background: 210 60% 8%;
+    --sidebar-foreground: 120 20% 95%;
+    --sidebar-primary: 45 95% 55%;
+    --sidebar-primary-foreground: 210 60% 10%;
+    --sidebar-accent: 210 45% 15%;
+    --sidebar-accent-foreground: 120 20% 95%;
+    --sidebar-border: 210 40% 15%;
+    --sidebar-ring: 45 95% 55%;
+
+    --chat-user: 130 45% 50%;
+    --chat-assistant: 120 20% 95%;
+    --chat-bubble-user: 210 45% 18%;
+    --chat-bubble-assistant: 210 40% 14%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
