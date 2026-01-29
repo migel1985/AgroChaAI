@@ -1,73 +1,58 @@
-# Welcome to your Lovable project
+AgroSync Chatbot 🤖🌱
+El AgroSync Chatbot es un asistente conversacional basado en ChatGPT diseñado para facilitar la interacción con los datos agrícolas gestionados dentro del ecosistema AgroSync. Permite a los usuarios consultar información de parcelas, campañas y recomendaciones agrícolas de manera natural mediante lenguaje humano, integrando inteligencia artificial con fuentes de datos reales del sistema.
 
-## Project info
+🧠 Descripción general
+El chatbot combina modelos de lenguaje avanzados (LLM) con la infraestructura y los datos de AgroSync, ofreciendo respuestas contextuales, automatización de consultas y soporte a las operaciones agrícolas diarias.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Sus funciones principales incluyen:
 
-## How can I edit this code?
+Consulta de datos agrícolas (parcelas, cultivos, índices, históricos, etc.).
 
-There are several ways of editing your application.
+Generación de recomendaciones personalizadas (riego, fertilización, sanidad vegetal).
 
-**Use Lovable**
+Integración con APIs de AgroSync y servicios externos (ej. Auravant, Meteo API).
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Asistencia interactiva para usuarios técnicos y no técnicos.
 
-Changes made via Lovable will be committed automatically to this repo.
+🧩 Arquitectura
+El chatbot se estructura en varios módulos principales:
 
-**Use your preferred IDE**
+Frontend: Interfaz web desarrollada en React integrada dentro del panel de AgroSync.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Backend: API en Node.js/Express que gestiona autenticación, sesiones y comunicación con el modelo de lenguaje.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+LLM Engine: Conexión con API de ChatGPT (OpenAI o modelo local finetuneado).
 
-Follow these steps:
+Integración de datos: Acceso a la API de AgroSync para obtener información agrícola estructurada.
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+text
+Usuario → Interfaz web (React)
+         ↓
+      Backend API (Node.js)
+         ↓
+    ChatGPT / LLM Engine
+         ↓
+  API de AgroSync + servicios externos
+⚙️ Instalación y configuración
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
 
-# Step 3: Install the necessary dependencies.
-npm i
+Desde la interfaz integrada, el usuario puede formular preguntas como:
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+“¿Cuál es el estado actual de las parcelas de trigo en la campaña 2026?”
+“Recomiéndame una fecha óptima para sembrar maíz según la previsión meteorológica.”
 
-**Edit a file directly in GitHub**
+El chatbot analiza la intención y ejecuta las consultas necesarias a la API de AgroSync para devolver la respuesta.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+🧪 Tests
+Para ejecutar pruebas unitarias:
 
-**Use GitHub Codespaces**
+bash
+npm test
+🛡️ Seguridad
+Autenticación mediante token JWT.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Validación de origen de datos.
 
-## What technologies are used for this project?
+Control de permisos según rol de usuario en AgroSync.
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Filtro de prompts seguros para evitar fugas de información.
